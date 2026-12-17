@@ -136,12 +136,26 @@ export default function LoginPage() {
           </button>
 
           <div className="pt-4 border-t border-slate-100 flex items-center justify-between text-xs text-slate-500">
-            <span>System & Database Setup</span>
+            <span>System &amp; Database Setup</span>
             <Link
               href="/developer/login"
               className="inline-flex items-center gap-1.5 font-semibold text-[#102a56] hover:underline"
             >
               <Database className="w-3.5 h-3.5" /> Developer Portal
+            </Link>
+          </div>
+
+          <div className="pt-2 flex items-center justify-center gap-4 text-[11px] text-slate-400">
+            <Link href="/home" className="hover:text-[#102a56]">
+              Home
+            </Link>
+            <span>&middot;</span>
+            <Link href="/privacy-policy" className="hover:text-[#102a56]">
+              Privacy Policy
+            </Link>
+            <span>&middot;</span>
+            <Link href="/terms" className="hover:text-[#102a56]">
+              Terms of Service
             </Link>
           </div>
         </form>

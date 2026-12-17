@@ -790,11 +790,17 @@ export default function DeveloperPortalPage() {
                       <em>Reconnect Google Drive</em> once every 7 days).
                     </li>
                     <li>
-                      <strong>No 7-day expiry:</strong> Add a public Homepage &amp; Privacy Policy
-                      URL (templates are built in at <code>/privacy-policy</code> and{" "}
-                      <code>/terms</code> if mapped to a public domain/tunnel) and switch Publishing
-                      Status to <strong>In Production</strong> (unverified personal use &lt;100
-                      users works by clicking <em>Advanced &rarr; Go to app</em> once).
+                      <strong>No 7-day expiry (Deploy legal pages to Vercel):</strong> Deploy this
+                      project to Vercel (<code>https://your-app.vercel.app</code>), then in Branding
+                      set:
+                      <div className="mt-1 space-y-0.5 font-mono text-[11px] text-slate-700">
+                        <div>Home page: https://your-app.vercel.app/home</div>
+                        <div>Privacy policy: https://your-app.vercel.app/privacy-policy</div>
+                        <div>Terms: https://your-app.vercel.app/terms</div>
+                        <div>Authorized domain 1: your-app.vercel.app</div>
+                      </div>
+                      Then switch Publishing Status to <strong>In Production</strong> (personal use
+                      &lt;100 users works by clicking <em>Advanced &rarr; Go to app</em> once).
                     </li>
                   </ul>
                 </li>

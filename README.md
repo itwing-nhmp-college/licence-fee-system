@@ -94,8 +94,14 @@ npm run start
 1. Open **Developer Portal** (`/developer`) and scroll to **Google Drive Database Backup**.
 2. In Google Cloud Console:
    - Enable **Google Drive API**.
-   - In **OAuth consent screen / Audience**, switch Publishing Status from `Testing` to **`In Production`** so refresh tokens on your personal `@gmail.com` do not expire after 7 days.
-   - Create an **OAuth Client ID (Web application)** and register the Redirect URI displayed in `/developer` (`http://localhost:3000/api/developer/gdrive/callback`).
+   - **Option A — Local Testing Mode:** Keep Publishing Status as `Testing` and add your `@gmail.com` under **Test users** (no public domain/pages required; reconnect once every 7 days).
+   - **Option B — In Production (No 7-Day Expiry):** Deploy this `licence-fee-system` directory directly to Vercel (`https://your-app.vercel.app`) with **Root Directory = `licence-fee-system`**. In **Google Auth Platform → Branding**, set:
+     - Application home page: `https://your-app.vercel.app/home`
+     - Application privacy policy link: `https://your-app.vercel.app/privacy-policy`
+     - Application terms of service link: `https://your-app.vercel.app/terms`
+     - Authorized domain 1: `your-app.vercel.app`
+     Then switch **Audience → Publishing Status** to **`In Production`** (do not submit for verification; personal use <100 users works by clicking *Advanced → Go to app* once).
+   - Create an **OAuth Client ID (Web application)** and register your local Redirect URI (`http://localhost:3000/api/developer/gdrive/callback`).
 3. Paste your **Google Drive Folder Link**, **Client ID**, and **Client Secret**, click **Save Drive Settings**, then click **Connect Google Drive**.
 4. Use **Test Folder** and **Backup Now** to verify `.sql.gz` upload.
 5. Enable **Automatic Daily Backup** (runs daily while the server is running) and/or schedule `npm run db:backup` in **Windows Task Scheduler**.
